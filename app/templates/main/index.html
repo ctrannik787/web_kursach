@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Flask prototype</p>
+        <h1>Система управления онлайн-курсами</h1>
+        <p>Единое приложение для администраторов, преподавателей и студентов: курсы, задания, ответы и оценки.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Перейти ко входу</a>
+    </div>
+</section>
+{% endblock %}
+

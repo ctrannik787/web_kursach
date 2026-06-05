@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Администратор</p><h1>Подключение к курсам</h1></div></div>
+<form method="post" class="panel form-panel wide mb-4">
+    {{ form.hidden_tag() }}
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">{{ form.student_id.label(class="form-label") }} {{ form.student_id(class="form-select") }}</div>
+        <div class="col-md-5">{{ form.course_id.label(class="form-label") }} {{ form.course_id(class="form-select") }}</div>
+        <div class="col-md-2">{{ form.submit(class="btn btn-primary w-100") }}</div>
+    </div>
+</form>
+<div class="table-responsive panel">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Студент</th><th>Курс</th><th>Дата</th><th class="text-end">Действия</th></tr></thead>
+        <tbody>
+        {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.student.full_name }}</td><td>{{ enrollment.course.title }}</td><td>{{ enrollment.enrolled_at.strftime('%d.%m.%Y') }}</td>
+                <td class="text-end">
+                    <form class="confirm-form" method="post" action="{{ url_for('admin.delete_enrollment', enrollment_id=enrollment.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

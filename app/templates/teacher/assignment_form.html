@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">{{ course.title }}</p><h1>{{ title }}</h1></div></div>
+<form method="post" class="panel form-panel wide" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label(class="form-label") }} {{ form.title(class="form-control") }}</div>
+    <div class="mb-3">{{ form.description.label(class="form-label") }} {{ form.description(class="form-control", rows=7) }}</div>
+    <div class="mb-3">
+        {{ form.material.label(class="form-label") }}
+        {{ form.material(class="form-control") }}
+        {% if assignment and assignment.material_original_filename %}
+            <div class="form-text">Текущий файл: {{ assignment.material_original_filename }}</div>
+        {% endif %}
+    </div>
+    <div class="mb-3">{{ form.due_date.label(class="form-label") }} {{ form.due_date(class="form-control") }}</div>
+    <div class="d-flex gap-2">{{ form.submit(class="btn btn-primary") }} <a class="btn btn-outline-secondary" href="{{ url_for('teacher.teacher_course_detail', course_id=course.id) }}">Отмена</a></div>
+</form>
+{% endblock %}

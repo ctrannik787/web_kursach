@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Курс</p><h1>{{ course.title }}</h1><p>{{ course.description }}</p></div></div>
+<div class="stats-grid mb-4">
+    <div class="stat"><span>Средний балл</span><strong>{{ grade_stats.average if grade_stats.average is not none else '-' }}</strong></div>
+    <div class="stat"><span>Проверено</span><strong>{{ grade_stats.graded }}</strong></div>
+    <div class="stat"><span>Ожидает проверки</span><strong>{{ grade_stats.pending }}</strong></div>
+</div>
+<div class="list-stack">
+{% for assignment in course.assignments %}
+    {% set submission = submissions.get(assignment.id) %}
+    <article class="panel list-item">
+        <div>
+            <h2>{{ assignment.title }}</h2>
+            <p>{{ assignment.description }}</p>
+            {% if assignment.material_filename %}
+                <a class="d-inline-block mb-2 small" href="{{ url_for('teacher.download_assignment_material', assignment_id=assignment.id) }}">Скачать учебный материал: {{ assignment.material_original_filename }}</a>
+            {% endif %}
+            {% if submission and submission.grade %}
+                <span class="badge text-bg-success">{{ submission.grade.score }}/100</span>
+                <span class="text-muted small">{{ submission.grade.feedback }}</span>
+            {% elif submission %}
+                <span class="badge text-bg-info">Ответ отправлен</span>
+            {% else %}
+                <span class="badge text-bg-warning">Не сдано</span>
+            {% endif %}
+        </div>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('student.submit_assignment', assignment_id=assignment.id) }}">{{ 'Изменить ответ' if submission else 'Сдать' }}</a>
+    </article>
+{% else %}
+    <div class="empty-state">Заданий пока нет.</div>
+{% endfor %}
+</div>
+{% endblock %}

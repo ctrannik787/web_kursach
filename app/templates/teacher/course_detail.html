@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">Курс</p><h1>{{ course.title }}</h1><p>{{ course.description }}</p></div>
+    <a class="btn btn-primary" href="{{ url_for('teacher.create_assignment', course_id=course.id) }}">Новое задание</a>
+</div>
+<div class="list-stack">
+{% for assignment in course.assignments %}
+    <article class="panel list-item">
+        <div>
+            <h2>{{ assignment.title }}</h2>
+            <p>{{ assignment.description }}</p>
+            <span class="text-muted small">Ответов: {{ assignment.submissions|length }}</span>
+            {% if assignment.material_filename %}
+                <a class="d-inline-block ms-2 small" href="{{ url_for('teacher.download_assignment_material', assignment_id=assignment.id) }}">Скачать материал: {{ assignment.material_original_filename }}</a>
+            {% endif %}
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('teacher.submissions', assignment_id=assignment.id) }}">Ответы</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('teacher.edit_assignment', assignment_id=assignment.id) }}">Изменить</a>
+            <form class="confirm-form" method="post" action="{{ url_for('teacher.delete_assignment', assignment_id=assignment.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+        </div>
+    </article>
+{% else %}
+    <div class="empty-state">Заданий пока нет.</div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">Администратор</p><h1>Курсы</h1></div>
+    <a class="btn btn-primary" href="{{ url_for('admin.create_course') }}">Создать</a>
+</div>
+<div class="course-grid">
+{% for course in courses %}
+    <article class="panel course-card">
+        <div>
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description }}</p>
+            <span class="badge text-bg-light">Преподаватель: {{ course.teacher.full_name if course.teacher else 'не назначен' }}</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_course', course_id=course.id) }}">Изменить</a>
+            <form class="confirm-form" method="post" action="{{ url_for('admin.delete_course', course_id=course.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+        </div>
+    </article>
+{% else %}
+    <div class="empty-state">Курсы пока не созданы.</div>
+{% endfor %}
+</div>
+{% endblock %}
+

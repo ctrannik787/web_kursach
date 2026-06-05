@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+    <div><p class="eyebrow">Администратор</p><h1>Пользователи</h1></div>
+    <a class="btn btn-primary" href="{{ url_for('admin.create_user') }}">Добавить</a>
+</div>
+<div class="table-responsive panel">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>ФИО</th><th>Логин</th><th>Email</th><th>Роль</th><th class="text-end">Действия</th></tr></thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.full_name }}</td><td>{{ user.username }}</td><td>{{ user.email }}</td><td>{{ user.role.description }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_user', user_id=user.id) }}">Изменить</a>
+                    <form class="d-inline confirm-form" method="post" action="{{ url_for('admin.delete_user', user_id=user.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Администратор</p><h1>{{ title }}</h1></div></div>
+<form method="post" class="panel form-panel wide">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label(class="form-label") }} {{ form.title(class="form-control") }}</div>
+    <div class="mb-3">{{ form.description.label(class="form-label") }} {{ form.description(class="form-control", rows=6) }}</div>
+    <div class="mb-3">{{ form.teacher_id.label(class="form-label") }} {{ form.teacher_id(class="form-select") }}</div>
+    <div class="d-flex gap-2">{{ form.submit(class="btn btn-primary") }} <a class="btn btn-outline-secondary" href="{{ url_for('admin.courses') }}">Отмена</a></div>
+</form>
+{% endblock %}
+

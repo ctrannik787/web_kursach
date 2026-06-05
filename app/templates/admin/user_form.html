@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Администратор</p><h1>{{ title }}</h1></div></div>
+<form method="post" class="panel form-panel wide">
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+        <div class="col-md-6">{{ form.full_name.label(class="form-label") }} {{ form.full_name(class="form-control") }}</div>
+        <div class="col-md-6">{{ form.email.label(class="form-label") }} {{ form.email(class="form-control") }}</div>
+        <div class="col-md-4">{{ form.username.label(class="form-label") }} {{ form.username(class="form-control") }}</div>
+        <div class="col-md-4">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control", placeholder="Оставьте пустым без изменения") }}</div>
+        <div class="col-md-4">{{ form.role_id.label(class="form-label") }} {{ form.role_id(class="form-select") }}</div>
+    </div>
+    <div class="mt-4 d-flex gap-2">{{ form.submit(class="btn btn-primary") }} <a class="btn btn-outline-secondary" href="{{ url_for('admin.users') }}">Отмена</a></div>
+</form>
+{% endblock %}
+

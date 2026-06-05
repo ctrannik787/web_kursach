@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <form method="post" class="panel form-panel">
+        {{ form.hidden_tag() }}
+        <h1 class="h3 mb-3">Вход в систему</h1>
+        <div class="mb-3">{{ form.username.label(class="form-label") }} {{ form.username(class="form-control") }}</div>
+        <div class="mb-3">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control") }}</div>
+        <div class="form-check mb-3">{{ form.remember(class="form-check-input") }} {{ form.remember.label(class="form-check-label") }}</div>
+        {{ form.submit(class="btn btn-primary w-100") }}
+        <p class="text-muted small mt-3 mb-0">Тестовые учетные записи после seed: admin, teacher, student. Пароль: password.</p>
+    </form>
+</div>
+{% endblock %}
+

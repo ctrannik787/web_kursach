@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">{{ assignment.course.title }}</p><h1>Ответы: {{ assignment.title }}</h1></div></div>
+<div class="list-stack">
+{% for submission in assignment.submissions %}
+    <article class="panel list-item">
+        <div>
+            <h2>{{ submission.student.full_name }}</h2>
+            <p>{{ submission.answer_text }}</p>
+            {% if submission.grade %}
+                <span class="badge text-bg-success">{{ submission.grade.score }}/100</span>
+                <span class="text-muted small">{{ submission.grade.feedback }}</span>
+            {% else %}
+                <span class="badge text-bg-warning">Без оценки</span>
+            {% endif %}
+        </div>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('teacher.grade_submission', submission_id=submission.id) }}">Оценить</a>
+    </article>
+{% else %}
+    <div class="empty-state">Ответов пока нет.</div>
+{% endfor %}
+</div>
+{% endblock %}
+

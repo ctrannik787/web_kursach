@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Студент</p><h1>Мои оценки</h1></div></div>
+<div class="course-grid mb-4">
+{% for stats in course_stats %}
+    <article class="panel course-card">
+        <div>
+            <h2>{{ stats.course.title }}</h2>
+            <p>Средний балл: <strong>{{ stats.average if stats.average is not none else '-' }}</strong></p>
+            <p class="mb-0">Проверено: {{ stats.graded }} · Ожидает проверки: {{ stats.pending }} · Всего ответов: {{ stats.total }}</p>
+        </div>
+        {% if stats.max is not none %}
+            <span class="badge text-bg-success">Лучший результат: {{ stats.max }}/100</span>
+        {% else %}
+            <span class="badge text-bg-secondary">Оценок пока нет</span>
+        {% endif %}
+    </article>
+{% else %}
+    <div class="empty-state">Статистика появится после отправки ответов.</div>
+{% endfor %}
+</div>
+<div class="list-stack">
+{% for submission in submissions %}
+    <article class="panel list-item">
+        <div>
+            <h2>{{ submission.assignment.title }}</h2>
+            <p class="mb-1">{{ submission.assignment.course.title }}</p>
+            <span class="text-muted small">{{ submission.answer_text }}</span>
+        </div>
+        {% if submission.grade %}
+            <div class="grade-pill">{{ submission.grade.score }}/100</div>
+            <p class="text-muted mb-0">{{ submission.grade.feedback }}</p>
+        {% else %}
+            <span class="badge text-bg-warning">Ожидает проверки</span>
+        {% endif %}
+    </article>
+{% else %}
+    <div class="empty-state">Ответов и оценок пока нет.</div>
+{% endfor %}
+</div>
+{% endblock %}
